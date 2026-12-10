@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReusaHogar | Marketplace de Trueque y Donación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER / INICIO DE PÁGINA ================= -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <!-- Logo -->
+      <a href="#inicio" class="logo" data-route="inicio">
+        <span class="logo-icon">♻️</span>
+        <span class="logo-text">Reusa<span class="logo-highlight">Hogar</span></span>
+      </a>
+
+      <!-- Navegación y Botón Principal -->
+      <nav class="nav-links" aria-label="Navegación principal">
+        <button class="nav-btn active" data-route="inicio" data-i18n="nav_home">Inicio</button>
+        <button class="nav-btn" data-route="busqueda" data-i18n="nav_search">Búsqueda</button>
+        <button class="nav-btn" data-route="trueque" data-i18n="nav_barter_nav">Trueque</button>
+        <button class="btn-primary-purple nav-cta" data-route="trueque" data-i18n="nav_cta_barter">
+          Trueque
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= CONTENIDO PRINCIPAL (3 PANTALLAS) ================= -->
+  <main class="container main-content">
+
+    <!-- ==================== PANTALLA 3: INICIO ==================== -->
+    <section id="screen-inicio" class="screen active">
+      <!-- Banner Estadísticas en Morado (10%) -->
+      <div class="hero-stats-card">
+        <span class="badge-org" data-i18n="org_badge">Supervisado por Organización ReusaHogar</span>
+        <h1 class="hero-title" data-i18n="hero_today">
+          ¡Hoy acordamos!: <span class="highlight-number">¡60 trueques y 7 donaciones!</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_sub">
+          Dando una segunda vida a muebles, ropa y objetos del hogar de forma segura y solidaria.
+        </p>
+      </div>
+
+      <!-- Sección ¿Quiénes somos? -->
+      <div class="card-blue about-card">
+        <h2 class="section-title-blue" data-i18n="about_title">¿Quiénes somos?</h2>
+        <p class="about-text" data-i18n="about_text">
+          <strong>ReusaHogar</strong> es una plataforma comunitaria y organización dedicada a reducir el desperdicio doméstico conectando a vecinos y anunciantes responsables. Facilitamos el intercambio justo (trueque) y la donación directa de muebles, vestimenta y artículos del hogar, verificando cada publicación para garantizar confianza y transparencia.
+        </p>
+      </div>
+
+      <!-- Listado de Artículos Populares -->
+      <div class="popular-section">
+        <h2 class="section-title-dark" data-i18n="popular_title">Artículos populares del día</h2>
+        <div id="popular-list" class="items-list">
+          <!-- Se renderiza dinámicamente desde script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 1: BÚSQUEDA (CLIENTE) ==================== -->
+    <section id="screen-busqueda" class="screen">
+      <div class="screen-header">
+        <h1 class="page-heading" data-i18n="search_heading">Explorar catálogo del hogar</h1>
+        <p class="page-desc" data-i18n="search_subheading">Encuentra muebles, ropa y objetos disponibles mediante trueque o donación.</p>
+      </div>
+
+      <!-- Barra de Búsqueda y Filtros (30% Azul) -->
+      <div class="search-panel card-blue">
+        <div class="search-row-top">
+          <div class="input-group search-input-wrap">
+            <label for="search-query" data-i18n="label_search">Buscar producto</label>
+            <input
+              type="text"
+              id="search-query"
+              placeholder="Ej. Silla, polo, lámpara..."
+              data-i18n-placeholder="placeholder_search"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="filter-type" data-i18n="label_type">Tipo de objeto</label>
+            <select id="filter-type">
+              <option value="todos" data-i18n="opt_all_types">Todos los tipos</option>
+              <option value="mueble" data-i18n="opt_furniture">Mueble</option>
+              <option value="ropa" data-i18n="opt_clothes">Ropa</option>
+              <option value="objetos domesticos" data-i18n="opt_home">Objetos domésticos</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="filter-condition" data-i18n="label_condition">Estado mínimo</label>
+            <select id="filter-condition">
+              <option value="0" data-i18n="opt_any_cond">Cualquier estado</option>
+              <option value="9">9/10 o superior</option>
+              <option value="7">7/10 o superior</option>
+              <option value="5">5/10 o superior</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 2 Botones de Selección: Donación o Trueque -->
+        <div class="modality-bar">
+          <span class="modality-label" data-i18n="label_modality">Modalidad:</span>
+          <div class="modality-buttons">
+            <button type="button" class="btn-filter-blue active" data-modality="todos" data-i18n="btn_all">
+              Todos
+            </button>
+            <button type="button" class="btn-filter-blue" data-modality="Donacion" data-i18n="btn_donation">
+              Donación
+            </button>
+            <button type="button" class="btn-filter-blue" data-modality="Trueque" data-i18n="btn_barter">
+              Trueque
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listado de Resultados -->
+      <div id="catalog-list" class="items-list">
+        <!-- Se renderiza dinámicamente desde script.js -->
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: TRUEQUE / ANUNCIANTE ==================== -->
+    <section id="screen-trueque" class="screen">
+      <div class="screen-header">
+        <h1 class="page-heading" data-i18n="advertiser_title">Rellenar datos para anunciante</h1>
+        <p class="page-desc" data-i18n="advertiser_subtitle">
+          Publica un mueble, prenda u objeto doméstico para intercambio o donación supervisado por ReusaHogar.
+        </p>
+      </div>
+
+      <form id="publish-form" class="card-blue form-card">
+        <div class="form-grid">
+          <!-- Columna Izquierda: Recuadro vacío para Foto -->
+          <div class="photo-column">
+            <label class="form-label" data-i18n="form_photo_label">Foto del artículo</label>
+            <div class="photo-dropzone" id="photo-dropzone">
+              <input type="file" id="item-photo-input" accept="image/*" hidden />
+              <div id="photo-placeholder" class="photo-placeholder">
+                <span class="photo-icon">📷</span>
+                <p data-i18n="form_photo_box">Recuadro para subir foto</p>
+                <small data-i18n="form_photo_hint">Haz clic aquí para seleccionar imagen</small>
+              </div>
+              <img id="photo-preview" src="" alt="Vista previa" class="photo-preview hidden" />
+            </div>
+            <button type="button" id="btn-sample-photo" class="btn-secondary-blue btn-sm" data-i18n="btn_sample_img">
+              Usar imagen de muestra
+            </button>
+          </div>
+
+          <!-- Columna Derecha: Campos del formulario -->
+          <div class="fields-column">
+            <div class="form-row-two">
+              <div class="input-group">
+                <label for="item-name" data-i18n="form_name">Nombre del producto</label>
+                <input type="text" id="item-name" required placeholder="Ej. Mesa de centro" />
+              </div>
+
+              <div class="input-group">
+                <label for="item-category" data-i18n="form_category">Categoría</label>
+                <select id="item-category">
+                  <option value="mueble" data-i18n="opt_furniture">Mueble</option>
+                  <option value="ropa" data-i18n="opt_clothes">Ropa</option>
+                  <option value="objetos domesticos" data-i18n="opt_home">Objetos domésticos</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="input-group">
+                <label for="item-modality" data-i18n="form_modality">Tipo de oferta</label>
+                <select id="item-modality">
+                  <option value="Trueque" data-i18n="btn_barter">Trueque</option>
+                  <option value="Donacion" data-i18n="btn_donation">Donación</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="item-condition" data-i18n="form_score">Puntuación de estado (1 a 10)</label>
+                <input type="number" id="item-condition" min="1" max="10" value="8" required />
+              </div>
+            </div>
+
+            <!-- Cuadro vacío para Descripción -->
+            <div class="input-group">
+              <label for="item-description" data-i18n="form_desc">Descripción del artículo</label>
+              <textarea
+                id="item-description"
+                rows="3"
+                required
+                placeholder="Describe medidas, material, detalles de uso o qué buscas a cambio..."
+              ></textarea>
+            </div>
+
+            <!-- Recuadro vacío para Datos del Anunciante -->
+            <div class="input-group">
+              <label for="advertiser-data" data-i18n="form_adv_data">Datos del anunciante (Nombre, distrito, teléfono/correo)</label>
+              <textarea
+                id="advertiser-data"
+                rows="2"
+                required
+                placeholder="Ej. María Gómez - Miraflores - Tel: 988 777 666"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary-purple btn-submit" data-i18n="btn_publish">
+              Publicar artículo en ReusaHogar
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Recuadro pequeño inferior con Tabla de Recomendaciones -->
+      <div class="recommendations-box">
+        <h3 class="rec-title" data-i18n="rec_title">Recomendaciones para ingresar tus datos correctamente</h3>
+        <div class="table-responsive">
+          <table class="rec-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_aspect">Campo</th>
+                <th data-i18n="th_tip">Recomendación clave</th>
+                <th data-i18n="th_example">Ejemplo válido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="td_photo">Fotografía</strong></td>
+                <td data-i18n="td_photo_tip">Usa luz natural y muestra el objeto completo sin filtros.</td>
+                <td data-i18n="td_photo_ex">Foto frontal de silla de madera limpia.</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="td_desc">Descripción</strong></td>
+                <td data-i18n="td_desc_tip">Detalla defectos reales (rayones, piezas faltantes) con honestidad.</td>
+                <td data-i18n="td_desc_ex">"Lámpara funcional, foco roto."</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="td_cond">Estado (/10)</strong></td>
+                <td data-i18n="td_cond_tip">10 = como nuevo, 7 = buen uso, 5 = requiere reparación menor.</td>
+                <td>7/10</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="td_data">Tus Datos</strong></td>
+                <td data-i18n="td_data_tip">Incluye zona de entrega y un canal activo para coordinar rápido.</td>
+                <td>Carlos P. - Surco - 999 111 222</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= MODAL DETALLE / CONTACTO ================= -->
+  <div id="item-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="close-modal" class="modal-close" aria-label="Cerrar">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= WIDGET CHAT DE IA ================= -->
+  <div class="ai-chat-wrapper">
+    <div id="ai-chat-window" class="ai-chat-window hidden">
+      <div class="ai-chat-header">
+        <div>
+          <strong>Asistente IA ReusaHogar</strong>
+          <small id="ai-context-badge">Contexto: Inicio</small>
+        </div>
+        <button id="close-chat" class="chat-close-btn" aria-label="Cerrar chat">✕</button>
+      </div>
+      <div id="ai-chat-messages" class="ai-chat-messages">
+        <div class="ai-msg bot">
+          ¡Hola! Soy el asistente de <strong>ReusaHogar</strong>. Puedo ayudarte con nombres para tus productos, significados de trueque/donación o explicarte cómo funciona la página en la que estás. ¿Qué necesitas?
+        </div>
+      </div>
+      <div class="ai-quick-prompts">
+        <button type="button" class="quick-chip" data-q="¿Cómo funciona esta página?">¿Cómo funciona esta página?</button>
+        <button type="button" class="quick-chip" data-q="Sugiere nombres para un producto">Sugerir nombres</button>
+        <button type="button" class="quick-chip" data-q="¿Qué significa el estado /10?">¿Qué significa estado /10?</button>
+      </div>
+      <form id="ai-chat-form" class="ai-chat-input-area">
+        <input type="text" id="ai-chat-input" placeholder="Escribe tu duda aquí..." required />
+        <button type="submit" class="btn-primary-purple btn-send">Enviar</button>
+      </form>
+    </div>
+
+    <button id="toggle-ai-chat" class="ai-fab-btn" aria-label="Abrir chat de IA">
+      💬 <span data-i18n="ai_btn">Chat IA</span>
+    </button>
+  </div>
+
+  <!-- ================= PIE DE PÁGINA (FOOTER) ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <!-- Izquierda: Logo ReusaHogar -->
+      <div class="footer-left">
+        <div class="logo">
+          <span class="logo-icon">♻️</span>
+          <span class="logo-text">Reusa<span class="logo-highlight">Hogar</span></span>
+        </div>
+        <p class="footer-copy" data-i18n="footer_org">Organización de Economía Circular del Hogar</p>
+      </div>
+
+      <!-- Centro: Contacto -->
+      <div class="footer-center">
+        <p class="footer-contact-title" data-i18n="footer_contact">Contacto oficial</p>
+        <p>📞 <a href="tel:999999999">999 999 999</a></p>
+        <p>✉️ <a href="mailto:ReusaHorar@Reusa.com">ReusaHorar@Reusa.com</a></p>
+      </div>
+
+      <!-- Derecha: 2 Botones con regla 10% (Idioma y Leer) -->
+      <div class="footer-right">
+        <button id="btn-lang" class="btn-primary-purple footer-action-btn" title="Cambiar idioma">
+          🌐 <span id="lang-label">Español / EN</span>
+        </button>
+        <button id="btn-read" class="btn-primary-purple footer-action-btn" title="Leer información de esta página">
+          🔊 <span data-i18n="btn_read">Leer página</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
